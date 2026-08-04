@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #F8FAFC;
+  --bg-subtle: #F1F5F9;
+  --surface: #FFFFFF;
+  --border: #E2E8F0;
+  --primary: #2563EB;
+  --secondary: #7C3AED;
+  --success: #16A34A;
+  --warning: #F59E0B;
+  --danger: #DC2626;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-tertiary: #94A3B8;
+}
+
+.dark {
+  --bg: #0B1220;
+  --bg-subtle: #131C2E;
+  --surface: #121A2B;
+  --border: #24314A;
+  --text-primary: #F1F5F9;
+  --text-secondary: #B9C4D6;
+  --text-tertiary: #64748B;
+}
+
+html, body, #root { height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+
+button:focus-visible, input:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+.bg-app { background: var(--bg); }
+.bg-surface { background: var(--surface); }
+.bg-subtle { background: var(--bg-subtle); }
+.border-app { border-color: var(--border); }
+.text-heading { color: var(--text-primary); }
+.text-body { color: var(--text-secondary); }
+.text-muted { color: var(--text-tertiary); }
+
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+.skel-pulse {
+  background: linear-gradient(90deg, var(--bg-subtle) 25%, var(--border) 50%, var(--bg-subtle) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: 8px;
+}
+
+.type-pill { font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; color: var(--pill-color); background: color-mix(in srgb, var(--pill-color) 14%, transparent); white-space: nowrap; }
+.badge { font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; display:inline-block; }
+.badge-success { color: var(--success); background: color-mix(in srgb, var(--success) 14%, transparent); }
+.badge-danger { color: var(--danger); background: color-mix(in srgb, var(--danger) 14%, transparent); }
+.badge-warning { color: var(--warning); background: color-mix(in srgb, var(--warning) 14%, transparent); }
+
+.btn-primary, .btn-secondary {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12.5px; font-weight: 600; border-radius: 10px; padding: 8px 12px;
+  white-space: nowrap; transition: all 0.15s;
+}
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-secondary { background: var(--surface); border: 1px solid var(--border); color: var(--text-primary); }
+.btn-secondary:hover { background: var(--bg-subtle); }
